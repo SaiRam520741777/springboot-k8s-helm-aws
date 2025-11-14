@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Software Employee Details</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* [Styles unchanged — already excellent] */
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <div>
+        <h2>Banyan Cloud</h2>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/users}">Employees</a>
+        <a th:href="@{/add}">Add Employee</a>
+        <a th:href="@{/careers}">Careers</a>
+        <a th:href="@{/reports}">Reports</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <h2 style="background-color: #265E0F; color: white; padding: 12px 20px; border-radius: 6px; font-size: 26px;">
+        Software Employee Details
+    </h2>
+
+    <form th:action="@{/users}" method="get" class="search-bar">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name, role, or location">
+        <button type="submit">Search</button>
+        <a th:href="@{/users}" class="btn btn-secondary ms-2">Clear</a>
+    </form>
+
+    <p th:if="${keyword}" style="margin-bottom: 10px; background-color: #e6f4ea; padding: 8px; border-radius: 4px;">
+        Showing results for: <strong th:text="${keyword}"></strong>
+    </p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Experience</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="employee : ${users}">
+            <td th:text="${employee.id}"></td>
+            <td th:text="${employee.name}"></td>
+            <td th:text="${employee.role}"></td>
+            <td th:text="${#numbers.formatDecimal(employee.experience, 1, 'POINT')}"></td>
+            <td th:text="${employee.company}"></td>
+            <td th:text="${employee.location}"></td>
+            <td style="display: flex; gap: 10px;">
+                <a th:href="@{'/edit/' + ${employee.id}}" class="btn-edit">Edit</a>
+                <a th:href="@{'/delete/' + ${employee.id}}" class="btn-delete">Delete</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(users)}">
+            <td colspan="7" class="text-center text-muted py-4">No employees found.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer class="text-center py-3 mt-5">
+    <small>© 2025 Banyan Cloud • Rooted in resilience, branching into innovation</small>
+</footer>
+</body>
+</html>

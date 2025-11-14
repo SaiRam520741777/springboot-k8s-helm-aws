@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Confirmation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F4F5F7;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .banyan-image {
+            max-width: 300px;
+            margin-bottom: 30px;
+        }
+
+        .success-message {
+            color: #265E0F;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #265E0F;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background-color: #265E0F;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        .btn-outline-green {
+            background-color: transparent;
+            color: #265E0F;
+            border: 1px solid #265E0F;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .btn-outline-green:hover {
+            background-color: #265E0F;
+            color: white;
+        }
+
+        .fade-in {
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<img th:src="@{/banyan-tree.png}" alt="Banyan Tree" class="banyan-image">
+
+<div class="success-message fade-in">Employee added successfully</div>
+<div class="tagline fade-in">Rooted in resilience, branching into innovation</div>
+
+<div class="fade-in">
+    <a th:href="@{/dashboard}" class="btn-outline-green">← Back to Dashboard</a>
+    <a th:href="@{/add}" class="btn btn-primary">+ Add Another Employee</a>
+</div>
+
+</body>
+</html>

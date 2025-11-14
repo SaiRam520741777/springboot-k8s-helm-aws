@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Careers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-color: #f0f4f8;">
+<div class="container py-5">
+    <h2 class="text-center mb-4">🌱 Careers at Banyan Cloud</h2>
+
+    <h4>Open Positions</h4>
+    <ul class="list-group mb-4">
+        <li class="list-group-item" th:each="job : ${openings}" th:text="${job}"></li>
+    </ul>
+
+    <h4>Apply Now</h4>
+    <form th:action="@{/careers/apply}" method="post">
+        <div class="mb-3">
+            <label for="name">Name</label>
+            <input type="text" class="form-control" name="name" id="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="email">Email</label>
+            <input type="email" class="form-control" name="email" id="email" required>
+        </div>
+        <div class="mb-3">
+            <label for="role">Role</label>
+            <select class="form-select" name="role" id="role" required>
+                <option value="" disabled selected>Select a role</option>
+                <option th:each="job : ${openings}" th:value="${job}" th:text="${job}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Apply</button>
+    </form>
+
+    <footer class="text-center mt-5 text-muted">
+        <p>Rooted in resilience. Growing with purpose. 🌳</p>
+    </footer>
+</div>
+</body>
+</html>

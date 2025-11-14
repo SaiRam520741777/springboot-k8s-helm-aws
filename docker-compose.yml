@@ -25,11 +25,7 @@ services:
       - mysql-db
     networks:
       - app-network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/api/users"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
+    entrypoint: ["sh", "wait-for-mysql.sh"]
 
 networks:
   app-network:
